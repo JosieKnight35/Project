@@ -32,7 +32,7 @@ def invest(guessList, killer, weapon, room):
             if clueRoll == 0:
                 if guessList[0].lower() != f"{killer}".lower():
                     clueRoll = 3
-                    print(f"\nAfter many questions toward and about {guessList[0]}, you discover that they could not have been the killer.\nYou no longer consider them a suspect.")
+                    print(f"\nAfter rigorously interrogating {guessList[0]}, you discover that they could not have been the killer.\nYou no longer consider them a suspect.")
                     input("Press Enter to continue: ")
                 else:
                     clueRoll = 1  

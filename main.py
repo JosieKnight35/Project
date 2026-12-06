@@ -8,7 +8,6 @@ places = ["the study", "the hall", "the dining room", "the library", "the lounge
 killer = suspects[random.randint(0, 5)]
 weapon = hazards[random.randint(0, 5)]
 room = places[random.randint(0, 5)]
-
 variables = ["killer", "weapon", "room"]
 
 def main():
@@ -18,9 +17,13 @@ def main():
     win = False
     guessFinal = " "
     pointFinal = 0
+    replay = False
 
     # Initial sequence trigger:
-    welcome()
+    if replay == False:
+        welcome()
+        firstClues()
+    replay = False
     guess = input("\nEnter your initial theory: ")
     guessList = guess.split(", ")
     guessListNum = guess.count(",")
@@ -85,11 +88,15 @@ def main():
         if win == True:
             print("\nTime to solve another case!")
             input("Press Enter to proceed: ")
+            replay = True
             firstClues()
+            main()
         if win == False:
             print("\nYou can do it this time!")
             input("Press Enter to proceed: ")
+            replay = True
             firstClues()
+            main()
     elif playAgain.lower() == ("n"):
         if win == True:
             print("\nIncredible work! Hope to see you again soon!")
@@ -110,7 +117,6 @@ def welcome():
     print("Turn in the right conclusion to catch the murderer and win! Good luck!")
     input("\nPress Enter to proceed: ")
     options()
-    firstClues()
 
 def firstClues():
     clueInt = 0
