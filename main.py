@@ -13,7 +13,7 @@ variables = ["killer", "weapon", "room"]
 def main():
     # Variable establishments that allow the game to function:
     option = "1"
-    point = 10000
+    point = 8000
     win = False
     guessFinal = " "
     pointFinal = 0
