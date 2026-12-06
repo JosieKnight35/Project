@@ -1,14 +1,13 @@
 import random
-def hintGen(variables, suspects, killer, hazards, weapon, places, room):
+def hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room):
     """
     Hint generation for the initial sequence.
     """
-    clueVar = variables[random.randint(0, 2)]
-    if clueVar == variables[0]:
+    if variables[clueInt] == variables[0]:
         clue = suspects[random.randint(0, 5)]
         while clue == killer:
             clue = suspects[random.randint(0, 5)]
-    elif clueVar == variables[1]:
+    elif variables[clueInt] == variables[1]:
         clue = hazards[random.randint(0, 5)]
         while clue == weapon:
             clue = hazards[random.randint(0, 5)]
@@ -16,7 +15,7 @@ def hintGen(variables, suspects, killer, hazards, weapon, places, room):
         clue = places[random.randint(0, 5)]
         while clue == room:
             clue = places[random.randint(0, 5)]
-    return clueVar, clue
+    return clue
 
 def invest(guessList, chanceInt, killer, weapon, room):
     """

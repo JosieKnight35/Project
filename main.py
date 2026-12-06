@@ -22,16 +22,6 @@ def main():
 
     # Initial sequence trigger:
     welcome()
-    clueVar, clue = hintGen(variables, suspects, killer, hazards, weapon, places, room)
-    if clueVar == variables[0]:
-        print(f"\nYour first instinct is to question {clue} about the incident.")
-        print(f"After hearing their alibi, it's difficult to not find them trustworthy. You choose to mark {clue} off the suspect list.")
-    elif clueVar == variables[1]:
-        print(f"\nThe first thing you do is compare the victim's wounds to the weapons at your disposal.")
-        print(f"After close examination, it becomes clear that they couldn't have been killed with {clue}.")
-    else:
-        print(f"\nThe first thing you decide to do is explore {clue}, scanning every nook and cranny for any piece of evidence.")
-        print("However... nothing turns up. Nothing points to this area being the scene of the murder.")
     guess = input("\nEnter your initial theory: ")
     guessList = guess.split(", ")
     guessListNum = guess.count(",")
@@ -119,6 +109,21 @@ def welcome():
     print("Turn in the right conclusion to catch the murderer and win! Good luck!")
     input("\nPress Enter to proceed: ")
     options()
+    clueInt = 0
+    clue = hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room)
+    print(f"\nYour first instinct is to question {clue} about the incident.")
+    print(f"After hearing their alibi, it's difficult to not find them trustworthy. You choose to mark {clue} off the suspect list.")
+    input("\nPress Enter to proceed: ")
+    clueInt = 1
+    clue = hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room)
+    print(f"\nThen, you compare the victim's wounds to the weapons at your disposal.")
+    print(f"After close examination, it becomes clear that they couldn't have been killed with {clue}.")
+    input("\nPress Enter to proceed: ")
+    clueInt = 2
+    clue = hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room)
+    print(f"\nYou then explore {clue}, scanning every nook and cranny for any piece of evidence.")
+    print("However... nothing turns up. Nothing points to this area being the scene of the murder.")
+    input("\nPress Enter to proceed: ")
 
 def options():
     """
