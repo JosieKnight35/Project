@@ -3,9 +3,12 @@ from clueGame import hintGen, invest
 suspects = ["Ms. Scarlett", "Colonel Mustard", "Mr. Green", "Professor Plum", "Mrs. White", "Mrs. Peacock"]
 hazards = ["a revolver", "a dagger", "a lead pipe", "a rope", "a candlestick", "a wrench"]
 places = ["the study", "the hall", "the dining room", "the library", "the lounge", "the kitchen"]
+
+# Determines the correct answer. Any clue generation will base itself off of these variables:
 killer = suspects[random.randint(0, 5)]
 weapon = hazards[random.randint(0, 5)]
 room = places[random.randint(0, 5)]
+
 variables = ["killer", "weapon", "room"]
 
 def main():
@@ -39,12 +42,12 @@ def main():
     invest(guessList, chanceInt, killer, weapon, room)
 
     # Loop for the numbered menu:
-    while guess != f"{killer}, {weapon}, {room}" and point > 500:
+    while guess != f"{killer}, {weapon}, {room}" and point > 250:
         print(f"\nYou have {point} points remaining.")
         print("\n1. Investigate\n2. View options\n3. Turn in conclusion\n4. Give up")
         option = input("What would you like to do? ")
         if option == "1":
-            point = point - 500
+            point = point - 250
             guess = input("What's your theory? ")
             guessList = guess.split(", ")
             guessListNum = guess.count(",")
