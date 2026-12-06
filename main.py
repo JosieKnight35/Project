@@ -30,15 +30,13 @@ def main():
         print(f"\nThe first thing you decide to do is explore {clue}, scanning every nook and cranny for any piece of evidence.")
         print("However... nothing turns up. Nothing points to this area being the scene of the murder.")
     guess = input("\nEnter your initial theory: ")
-    guess = guess.split()
-    while guess[3] or not guess[2] or guess[0].lower() != f"{suspects[0, 5]},".lower() or guess[1].lower() != f"{hazards[0, 5]},".lower() or guess[2].lower() != f"{places[0, 5]}".lower():
-        if guess[3] or not guess[2]:
-            guess = input("Incorrect format. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
-            guess = guess.split()
-        elif guess[0].lower() != f"{suspects[0, 5]},".lower() or guess[1].lower() != f"{hazards[0, 5]},".lower() or guess[2].lower() != f"{places[0, 5]}".lower():
-            guess = input("Items listed in guess are invalid. You may have misspelled something or forgotten a comma. Try again. ")
-            guess = guess.split()
-    invest(guess, chanceInt, killer, weapon, room)
+    guessList = guess.split(", ")
+    guessListNum = guess.count(",")
+    while guessListNum != 2 or ((guessList[0].lower() != suspects[0].lower() and guessList[0].lower() != suspects[1].lower() and guessList[0].lower() != suspects[2].lower() and guessList[0].lower() != suspects[3].lower() and guessList[0].lower() != suspects[4].lower() and guessList[0].lower() != suspects[5].lower()) and (guessList[1].lower() != hazards[0].lower() and guessList[1].lower() != hazards[1].lower() and guessList[1].lower() != hazards[2].lower() and guessList[1].lower() != hazards[3].lower() and guessList[1].lower() != hazards[4].lower() and guessList[1].lower() != hazards[5].lower()) and (guessList[2].lower() != places[0].lower() and guessList[2].lower() != places[1].lower() and guessList[2].lower() != places[2].lower() and guessList[2].lower() != places[3].lower() and guessList[2].lower() != places[4].lower() and guessList[2].lower() != places[5].lower())):
+        guess = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
+        guessList = guess.split(", ")
+        guessListNum = guess.count(",")
+    invest(guessList, chanceInt, killer, weapon, room)
 
     # Loop for the numbered menu:
     while guess != f"{killer}, {weapon}, {room}" and point > 500:
@@ -48,35 +46,30 @@ def main():
         if option == "1":
             point = point - 500
             guess = input("What's your theory? ")
-            guess = guess.split()
-            while guess[3] or not guess[2] or guess[0].lower() != f"{suspects[0, 5]},".lower() or guess[1].lower() != f"{hazards[0, 5]},".lower() or guess[2].lower() != f"{places[0, 5]}".lower():
-                if guess[3] or not guess[2]:
-                    guess = input("Incorrect format. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
-                    guess = guess.split()
-                elif guess[0].lower() != f"{suspects[0, 5]},".lower() or guess[1].lower() != f"{hazards[0, 5]},".lower() or guess[2].lower() != f"{places[0, 5]}".lower():
-                    guess = input("Items listed in guess are invalid. You may have misspelled something or forgotten a comma. Try again. ")
-                    guess = guess.split()
-            invest(guess, chanceInt, killer, weapon, room)
+            guessList = guess.split(", ")
+            guessListNum = guess.count(",")
+            while guessListNum != 2 or ((guessList[0].lower() != suspects[0].lower() and guessList[0].lower() != suspects[1].lower() and guessList[0].lower() != suspects[2].lower() and guessList[0].lower() != suspects[3].lower() and guessList[0].lower() != suspects[4].lower() and guessList[0].lower() != suspects[5].lower()) and (guessList[1].lower() != hazards[0].lower() and guessList[1].lower() != hazards[1].lower() and guessList[1].lower() != hazards[2].lower() and guessList[1].lower() != hazards[3].lower() and guessList[1].lower() != hazards[4].lower() and guessList[1].lower() != hazards[5].lower()) and (guessList[2].lower() != places[0].lower() and guessList[2].lower() != places[1].lower() and guessList[2].lower() != places[2].lower() and guessList[2].lower() != places[3].lower() and guessList[2].lower() != places[4].lower() and guessList[2].lower() != places[5].lower())):
+                    guess = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
+                    guessList = guess.split(", ")
+                    guessListNum = guess.count(",")
+            invest(guessList, chanceInt, killer, weapon, room)
         elif option == "2":
             options()
         elif option == "3":
-            proceed = " "
             print("\nYou're about to turn in a final conclusion to the authorities. If you make a mistake here, the killer escapes, and you lose.")
             print("However, if you turn in the correct conclusion, the killer is caught, and you win.")
             proceed = input("\nDo you wish to proceed? (Y or N): ")
-            while proceed.lower() != "y" or proceed.lower() != "n":
+            while proceed.lower() != "y" and proceed.lower() != "n":
                 proceed = input("\nInvalid input. Please enter Y or N. ")
             if proceed.lower() == "y":
                 pointFinal = point
                 guessFinal = input("\nIn that case... what happened? ")
-                guessFinal = guessFinal.split()
-                while guessFinal[3] or not guessFinal[2] or guessFinal[0].lower() != f"{suspects[0, 5]},".lower() or guessFinal[1].lower() != f"{hazards[0, 5]},".lower() or guessFinal[2].lower() != f"{places[0, 5]}".lower():
-                    if guessFinal[3] or not guessFinal[2]:
-                        guessFinal = input("Incorrect format. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
-                        guessFinal = guessFinal.split()
-                    elif guessFinal[0].lower() != f"{suspects[0, 5]},".lower() or guessFinal[1].lower() != f"{hazards[0, 5]},".lower() or guessFinal[2].lower() != f"{places[0, 5]}".lower():
-                        guessFinal = input("Items listed in guess are invalid. You may have misspelled something or forgotten a comma. Try again. ")
-                        guessFinal = guessFinal.split()
+                guessList = guessFinal.split(", ")
+                guessListNum = guessFinal.count(",")
+                while guessListNum != 2 or ((guessList[0].lower() != suspects[0].lower() and guessList[0].lower() != suspects[1].lower() and guessList[0].lower() != suspects[2].lower() and guessList[0].lower() != suspects[3].lower() and guessList[0].lower() != suspects[4].lower() and guessList[0].lower() != suspects[5].lower()) and (guessList[1].lower() != hazards[0].lower() and guessList[1].lower() != hazards[1].lower() and guessList[1].lower() != hazards[2].lower() and guessList[1].lower() != hazards[3].lower() and guessList[1].lower() != hazards[4].lower() and guessList[1].lower() != hazards[5].lower()) and (guessList[2].lower() != places[0].lower() and guessList[2].lower() != places[1].lower() and guessList[2].lower() != places[2].lower() and guessList[2].lower() != places[3].lower() and guessList[2].lower() != places[4].lower() and guessList[2].lower() != places[5].lower())):
+                    guessFinal = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
+                    guessList = guessFinal.split(", ")
+                    guessListNum = guessFinal.count(",")
                 point = 0
             elif proceed.lower() == "n":
                 print("\nFair enough. Keep searching for clues until you're confident.")
@@ -92,9 +85,9 @@ def main():
             print("You got a perfect score! Impressive!")
         win = True
     else:
-        print(f"The killer got away! {killer} did it in {room} with {weapon}.")
+        print(f"\nThe killer got away! {killer} did it in {room} with {weapon}.")
     playAgain = input("Play again? (Y or N): ")
-    while playAgain.lower() != "y" or playAgain.lower() != "n":
+    while playAgain.lower() != "y" and playAgain.lower() != "n":
         playAgain = input("\nInvalid input. Please enter Y or N. ")
     if playAgain.lower() == ("y"):
         if win == True:
