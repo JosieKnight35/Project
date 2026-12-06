@@ -31,14 +31,23 @@ def invest(guessList, chanceInt, killer, weapon, room):
             if guessList[0].lower() != f"{killer}".lower():
                 print(f"\nAfter many questions toward and about {guessList[0]}, you discover that they could not have been the killer.\nYou no longer consider them a suspect.")
                 input("Press Enter to continue: ")
+            else:
+                print("\nYou can't find anything that contradicts your theory. This seems like a plausible option.")
+                input("Press Enter to continue: ")    
         elif clueRoll == 1:
             if guessList[1].lower() != f"{weapon}".lower():
                 print(f"\nYou analyze every instance of this weapon in the mansion, looking each over for any signs of damage, blood, or anything else to indicate its use.\nThe weapon could not have been {guessList[1]}.")
                 input("Press Enter to continue: ")
+            else:
+                print("\nYou can't find anything that contradicts your theory. This seems like a plausible option.")
+                input("Press Enter to continue: ")    
         else:
             if guessList[2].lower() != f"{room}".lower():
                 print(f"\nYou perform a thorough search on {guessList[2]}.\nEverything is normal here, and you find it safe to rule out this room as the crime scene.")
                 input("Press Enter to continue: ")
+            else:
+                print("\nYou can't find anything that contradicts your theory. This seems like a plausible option.")
+                input("Press Enter to continue: ")    
     else:
         print("\nYou can't find anything that contradicts your theory. This seems like a plausible option.")
         input("Press Enter to continue: ")
