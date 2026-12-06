@@ -1,7 +1,7 @@
 import random
 def hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room):
     """
-    Hint generation for the initial sequence.
+    Hint generation for the initial sequence. If a hint equals the real answer, it will reroll.
     """
     if variables[clueInt] == variables[0]:
         clue = suspects[random.randint(0, 5)]
@@ -17,17 +17,16 @@ def hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room)
             clue = places[random.randint(0, 5)]
     return clue
 
-def invest(guessList, chanceInt, killer, weapon, room):
+def invest(guessList, killer, weapon, room):
     """
     Hint generation for guesses, designed to replicate players passing cards to each other
     in the board game.
     """
-    chanceInt += 1
-    clueChance = random.randint(1, chanceInt)
+    clueChance = random.randint(1, 4)
     if guessList[0].lower() == f"{killer}".lower() and guessList[1].lower() == f"{weapon}".lower() and guessList[2].lower() == f"{room}".lower():
         print("\nYou can't find anything that contradicts your theory. This seems like a plausible option.")
         input("Press Enter to continue: ")
-    elif clueChance == chanceInt or clueChance == chanceInt - 1:
+    elif clueChance > 1:
         clueRoll = random.randint(0, 2)
         while clueRoll < 3:
             if clueRoll == 0:
@@ -47,7 +46,7 @@ def invest(guessList, chanceInt, killer, weapon, room):
             else:
                 if guessList[2].lower() != f"{room}".lower():
                     clueRoll = 3
-                    print(f"\nYou perform a thorough search on {guessList[2]}.\nEverything is normal here, and you find it safe to rule out this room as the crime scene.")
+                    print(f"\nYou perform a thorough search in {guessList[2]}.\nEverything is normal here, and you find it safe to rule out this room as the crime scene.")
                     input("Press Enter to continue: ")
                 else:
                     clueRoll = 0   

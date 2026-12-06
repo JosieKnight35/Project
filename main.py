@@ -18,7 +18,6 @@ def main():
     win = False
     guessFinal = " "
     pointFinal = 0
-    chanceInt = 1
 
     # Initial sequence trigger:
     welcome()
@@ -29,23 +28,23 @@ def main():
         guess = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
         guessList = guess.split(", ")
         guessListNum = guess.count(",")
-    invest(guessList, chanceInt, killer, weapon, room)
+    invest(guessList, killer, weapon, room)
 
     # Loop for the numbered menu:
-    while guess != f"{killer}, {weapon}, {room}" and point > 250:
+    while point > 500:
         print(f"\nYou have {point} points remaining.")
         print("\n1. Investigate\n2. View options\n3. Turn in conclusion\n4. Give up")
         option = input("What would you like to do? ")
         if option == "1":
-            point = point - 250
-            guess = input("What's your theory? ")
+            point = point - 500
+            guess = input("\nWhat's your theory? ")
             guessList = guess.split(", ")
             guessListNum = guess.count(",")
             while guessListNum != 2 or ((guessList[0].lower() != suspects[0].lower() and guessList[0].lower() != suspects[1].lower() and guessList[0].lower() != suspects[2].lower() and guessList[0].lower() != suspects[3].lower() and guessList[0].lower() != suspects[4].lower() and guessList[0].lower() != suspects[5].lower()) and (guessList[1].lower() != hazards[0].lower() and guessList[1].lower() != hazards[1].lower() and guessList[1].lower() != hazards[2].lower() and guessList[1].lower() != hazards[3].lower() and guessList[1].lower() != hazards[4].lower() and guessList[1].lower() != hazards[5].lower()) and (guessList[2].lower() != places[0].lower() and guessList[2].lower() != places[1].lower() and guessList[2].lower() != places[2].lower() and guessList[2].lower() != places[3].lower() and guessList[2].lower() != places[4].lower() and guessList[2].lower() != places[5].lower())):
                     guess = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
                     guessList = guess.split(", ")
                     guessListNum = guess.count(",")
-            invest(guessList, chanceInt, killer, weapon, room)
+            invest(guessList, killer, weapon, room)
         elif option == "2":
             options()
         elif option == "3":
@@ -57,11 +56,11 @@ def main():
             if proceed.lower() == "y":
                 pointFinal = point
                 guessFinal = input("\nIn that case... what happened? ")
-                guessList = guessFinal.split(", ")
-                guessListNum = guessFinal.count(",")
-                while guessListNum != 2 or ((guessList[0].lower() != suspects[0].lower() and guessList[0].lower() != suspects[1].lower() and guessList[0].lower() != suspects[2].lower() and guessList[0].lower() != suspects[3].lower() and guessList[0].lower() != suspects[4].lower() and guessList[0].lower() != suspects[5].lower()) and (guessList[1].lower() != hazards[0].lower() and guessList[1].lower() != hazards[1].lower() and guessList[1].lower() != hazards[2].lower() and guessList[1].lower() != hazards[3].lower() and guessList[1].lower() != hazards[4].lower() and guessList[1].lower() != hazards[5].lower()) and (guessList[2].lower() != places[0].lower() and guessList[2].lower() != places[1].lower() and guessList[2].lower() != places[2].lower() and guessList[2].lower() != places[3].lower() and guessList[2].lower() != places[4].lower() and guessList[2].lower() != places[5].lower())):
+                guessListF = guessFinal.split(", ")
+                guessListNumF = guessFinal.count(",")
+                while guessListNumF != 2 or ((guessListF[0].lower() != suspects[0].lower() and guessListF[0].lower() != suspects[1].lower() and guessListF[0].lower() != suspects[2].lower() and guessListF[0].lower() != suspects[3].lower() and guessListF[0].lower() != suspects[4].lower() and guessListF[0].lower() != suspects[5].lower()) and (guessListF[1].lower() != hazards[0].lower() and guessListF[1].lower() != hazards[1].lower() and guessListF[1].lower() != hazards[2].lower() and guessListF[1].lower() != hazards[3].lower() and guessListF[1].lower() != hazards[4].lower() and guessListF[1].lower() != hazards[5].lower()) and (guessListF[2].lower() != places[0].lower() and guessListF[2].lower() != places[1].lower() and guessListF[2].lower() != places[2].lower() and guessListF[2].lower() != places[3].lower() and guessListF[2].lower() != places[4].lower() and guessListF[2].lower() != places[5].lower())):
                     guessFinal = input("Invalid input. Please format your guess as such: '[suspect], a [weapon], the [room]' ")
-                    guessList = guessFinal.split(", ")
+                    guessListF = guessFinal.split(", ")
                     guessListNum = guessFinal.count(",")
                 point = 0
             elif proceed.lower() == "n":
@@ -85,10 +84,12 @@ def main():
     if playAgain.lower() == ("y"):
         if win == True:
             print("\nTime to solve another case!")
-            main()
+            input("Press Enter to proceed: ")
+            firstClues()
         if win == False:
             print("\nYou can do it this time!")
-            main()
+            input("Press Enter to proceed: ")
+            firstClues()
     elif playAgain.lower() == ("n"):
         if win == True:
             print("\nIncredible work! Hope to see you again soon!")
@@ -109,6 +110,9 @@ def welcome():
     print("Turn in the right conclusion to catch the murderer and win! Good luck!")
     input("\nPress Enter to proceed: ")
     options()
+    firstClues()
+
+def firstClues():
     clueInt = 0
     clue = hintGen(clueInt, variables, suspects, killer, hazards, weapon, places, room)
     print(f"\nYour first instinct is to question {clue} about the incident.")
